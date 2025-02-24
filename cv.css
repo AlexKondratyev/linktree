@@ -1,0 +1,386 @@
+@page {
+  size: A4;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --page-width: 210mm;
+  --page-height: 296.5mm;
+  --normal-font-size: 8.4pt;
+  --container-font-h4: 12.5pt;
+  --primary-bulletin-font: 8.8pt;
+  --date-width: 12mm;
+  --decorator-border: 1px solid #d0d0d0;
+  --decorator-outer-dim: 7px;
+  --decorator-outer-offset-top: 6px;
+  --decorator-border-width: 1px;
+}
+
+html {
+  overflow: auto;
+}
+
+body {
+  width: var(--page-width);
+  margin: 0 auto;
+  font-family: "Inter var", "Inter", "Helvetica Neue", Arial, sans-serif !important;
+  font-weight: 300;
+  line-height: 1.3;
+  color: #444;
+  letter-spacing: 0.1pt;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ---------- pages ---------- */
+
+.page {
+  width: var(--page-width);
+  height: var(--page-height);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  break-after: page;
+  page-break-after: always;
+}
+
+.page:last-child {
+  break-after: auto;
+  page-break-after: auto;
+}
+
+/* ---------- header ---------- */
+
+.name-description-contact {
+  flex: 0 0 auto;
+  width: 100%;
+  height: 33mm;
+  background: #ACE5EE;
+  padding: 4.5mm 7mm 0 7mm;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#title {
+  position: relative;
+  width: 50%;
+  float: left;
+  line-height: 1.2;
+  overflow: hidden;
+}
+
+.photo {
+  float: left;
+  width: 24mm;
+  height: 24mm;
+  margin-right: 5mm;
+  border-radius: 50%;
+}
+
+#title h1 {
+  font-weight: 300;
+  font-size: 16pt;
+  line-height: 1.2;
+  margin-top: 1.5mm;
+}
+
+.subtitle {
+  font-size: 10pt;
+}
+
+.contact-details {
+  width: 50%;
+  float: left;
+  font-size: 9pt;
+  line-height: 1.6;
+}
+
+.contact-details ul {
+  margin: 0;
+  padding: 0;
+}
+
+.contact-details ul li {
+  list-style-type: none;
+  margin-bottom: 0.4mm;
+}
+
+.contact-details a {
+  text-decoration: none;
+  color: #000;
+}
+
+/* ---------- columns ---------- */
+
+.cols {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+}
+
+.col {
+  width: 50%;
+  min-width: 0;
+  padding: 4mm 6mm 3mm 7mm;
+}
+
+.main {
+  float: none;
+  width: 100%;
+  padding: 0;
+}
+
+.main-width {
+  flex: 0 0 auto;
+  width: 100%;
+  padding: 3mm 7mm 4mm 7mm;
+  border-top: 1px solid #e2e2e2;
+}
+
+/* ---------- headings ---------- */
+
+h1, h2, h3, h4, h5 {
+  margin: 0;
+  color: #000;
+}
+
+.container {
+  font-size: var(--normal-font-size);
+}
+
+.container h4 {
+  font-size: var(--container-font-h4);
+  font-weight: 300;
+  line-height: 1.25;
+  margin: 0 0 2mm 0;
+  color: #000;
+}
+
+.container h4 i {
+  margin-right: 1.2mm;
+}
+
+.container + .container {
+  margin-top: 3.5mm;
+}
+
+.aboutme {
+  font-size: 9.2pt;
+  line-height: 1.34;
+  text-align: justify;
+  margin: 0;
+}
+
+/* ---------- timeline ---------- */
+
+.project {
+  display: grid;
+  grid-template-columns: var(--date-width) 1fr;
+  align-items: stretch;
+}
+
+.project > .blocks {
+  grid-column: 1 / -1;
+}
+
+.project > .decorator {
+  grid-column: 1;
+  justify-self: end;
+  border-left: none;
+  border-right: var(--decorator-border);
+}
+
+.project > .details {
+  grid-column: 2;
+}
+
+.blocks {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: stretch;
+}
+
+.date {
+  flex: 0 0 var(--date-width);
+  padding-right: 2mm;
+  font-size: 6.8pt;
+  text-align: right;
+  line-height: 1.15;
+  color: #666;
+}
+
+.date span {
+  display: block;
+}
+
+.date span:nth-child(2)::before {
+  display: block;
+  content: '|';
+  line-height: 0.85;
+  color: #bbb;
+}
+
+.decorator {
+  flex: 0 0 0;
+  position: relative;
+  width: 0;
+  align-self: stretch;
+  border-left: var(--decorator-border);
+}
+
+.project > .decorator::before {
+  left: auto;
+  right: -3.5px;
+}
+
+.project > .decorator::after {
+  left: auto;
+  right: -2.5px;
+}
+
+.decorator::before {
+  content: ' ';
+  position: absolute;
+  top: var(--decorator-outer-offset-top);
+  left: -3.5px;
+  width: var(--decorator-outer-dim);
+  height: var(--decorator-outer-dim);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.decorator::after {
+  content: ' ';
+  position: absolute;
+  top: calc(var(--decorator-outer-offset-top) + var(--decorator-border-width));
+  left: -2.5px;
+  width: calc(var(--decorator-outer-dim) - (var(--decorator-border-width) * 2));
+  height: calc(var(--decorator-outer-dim) - (var(--decorator-border-width) * 2));
+  border-radius: 50%;
+  background: #555;
+}
+
+.details {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-left: 4mm;
+  padding-bottom: 2.3mm;
+}
+
+.details header {
+  color: #000;
+}
+
+.details h3 {
+  font-size: 9.6pt;
+  font-weight: 600;
+  letter-spacing: 0.2pt;
+  line-height: 1.25;
+  margin: 0 0 0.6mm 0;
+}
+
+.project a {
+  color: #538cc6;
+  text-decoration: none;
+}
+
+.details .place,
+.details .location,
+.details .year {
+  color: #538cc6;
+  font-size: 8.2pt;
+  line-height: 1.3;
+}
+
+.details .place {
+  float: left;
+}
+
+.details .location {
+  float: right;
+}
+
+.details .year {
+  float: right;
+}
+
+.details div {
+  clear: both;
+}
+
+.details .location::before {
+  display: inline-block;
+  position: relative;
+  right: 2pt;
+  top: 0.2pt;
+  font-family: FontAwesome;
+  font-weight: normal;
+  font-style: normal;
+  text-decoration: inherit;
+  content: "\f041";
+}
+
+.details ul {
+  margin: 1mm 0 0 0;
+  padding-inline-start: 4mm;
+  text-align: justify;
+}
+
+.details ul li {
+  line-height: 1.28;
+  margin-bottom: 0.45mm;
+}
+
+/* keep the floated year from colliding with a long title */
+.details .year ~ h3 {
+  padding-right: 13mm;
+}
+
+.details ul li:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- skills ---------- */
+
+.tech-skill ul {
+  margin: 0;
+  padding: 0;
+  font-size: var(--primary-bulletin-font);
+}
+
+.tech-skill ul li {
+  list-style-type: none;
+  font-weight: 600;
+  letter-spacing: 0.3pt;
+  line-height: 1.9;
+  font-size: var(--primary-bulletin-font);
+}
+
+.tech-skill ul li button {
+  background: #538cc6;
+  border: 0;
+  padding: 2.2pt 5pt;
+  margin: 0.8pt;
+  border-radius: 3pt;
+  color: #fff;
+  font-family: inherit;
+  font-size: 8pt;
+  font-weight: 400;
+  letter-spacing: 0.1pt;
+}
+
+/* ---------- helpers ---------- */
+
+.text-right {
+  text-align: right;
+}
+
+ul.no-margin {
+  margin: 0 !important;
+  padding: 0;
+}

@@ -51,6 +51,17 @@ body {
     display: block;
     margin: 27px auto;
   }
+
+.cv-links {
+    display: flex;
+    gap: 10px;
+    margin: 0 10px 10px 10px;
+}
+
+.cv-links .link {
+    flex: 1 1 0;
+    margin: 0;
+}
   .contacts {
       margin-top: 10px;
       text-align: center;
