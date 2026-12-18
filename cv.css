@@ -95,8 +95,8 @@ body {
 .contact-details {
   width: 50%;
   float: left;
-  font-size: 9pt;
-  line-height: 1.6;
+  font-size: 8.5pt;
+  line-height: 1.42;
 }
 
 .contact-details ul {
@@ -106,7 +106,7 @@ body {
 
 .contact-details ul li {
   list-style-type: none;
-  margin-bottom: 0.4mm;
+  margin-bottom: 0.2mm;
 }
 
 .contact-details a {
